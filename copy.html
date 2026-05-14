@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>South Sinai | Discover Paradise</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="48x48" href="logo3.jpg">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #07131d;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #f0f3f8;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+  }
+
+  /* ================= HEADER ================= */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-area img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .logo-text a {
+    text-decoration: none;
+  }
+
+  .discover-link {
+    color: #ffd700;
+    font-size: 1.6rem;
+    font-weight: 700;
+    transition: 0.3s;
+    cursor: pointer;
+  }
+
+  .discover-link:hover {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+
+  .separator {
+    color: #ffd700;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .page-link {
+    color: #ffd700;
+    font-size: 1.6rem;
+    font-weight: 700;
+    transition: 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .page-link:hover {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    transition: 0.3s;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  nav a:hover {
+    color: #ffd700;
+  }
+
+  /* ================= HERO SECTION ================= */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://i.ibb.co/JwzRxRqd/Whats-App-Image-2026-05-08-at-5-41-49-PM.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    padding: 1.5rem;
+    margin-top: 78px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    letter-spacing: 2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 0.9s ease;
+    color: #ffd700;
+  }
+
+  .hero p {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    margin-top: 1rem;
+    font-weight: 300;
+    backdrop-filter: blur(2px);
+    animation: fadeInUp 0.9s ease 0.1s both;
+    color: #e2e8f0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ================= CONTAINER ================= */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  /* ================= LANDMARK CARDS ================= */
+  .landmark-card {
+    background: rgba(10, 25, 40, 0.7);
+    backdrop-filter: blur(3px);
+    border-radius: 2rem;
+    margin-bottom: 4rem;
+    overflow: hidden;
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s ease, box-shadow 0.3s;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .landmark-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 36px -12px rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 215, 0, 0.6);
+  }
+
+  /* ترتيب الكارت: النص على الشمال - الصورة والفيديو على اليمين */
+  .card-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  /* قسم النص (الجهة اليسرى) */
+  .text-side {
+    flex: 1.2;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  /* قسم الوسائط (الجهة اليمنى) - الصورة والفيديو */
+  .media-side {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* الصورة */
+  .media-side img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    background-color: #0a1420;
+    cursor: pointer;
+  }
+
+  /* الفيديو */
+  .media-side video {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    background-color: #0a1420;
+    cursor: pointer;
+  }
+
+  .media-side img:hover,
+  .media-side video:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+  }
+
+  /* النصوص */
+  .title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #ffd700;
+    border-left: 5px solid #ffd700;
+    padding-left: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .desc-text {
+    background: rgba(0, 20, 40, 0.75);
+    padding: 1rem 1.2rem;
+    border-radius: 1.2rem;
+    border-left: 4px solid #ffd700;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #cbd5e6;
+  }
+
+  .extra-details {
+    background: rgba(0, 20, 40, 0.75);
+    padding: 1rem 1.2rem;
+    border-radius: 1.2rem;
+    border-left: 4px solid #ffd700;
+    font-size: 0.95rem;
+    color: #cbd5e6;
+  }
+
+  .btn-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #0f2c3b;
+    border: 1px solid #ffd700;
+    padding: 0.7rem 1.5rem;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #ffd700;
+    text-decoration: none;
+    transition: all 0.25s;
+    backdrop-filter: blur(4px);
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .btn-map:hover {
+    background: #ffd700;
+    color: #07131d;
+    box-shadow: 0 8px 18px rgba(255, 215, 0, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ================= MODAL ================= */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .modal.active {
+    display: flex;
+  }
+
+  .modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 1rem;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+  }
+
+  .modal video,
+  .modal img {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 1rem;
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 2001;
+  }
+
+  .close-modal:hover {
+    color: #ffd700;
+    transform: scale(1.1);
+  }
+
+  /* ================= BACK TO HOME BUTTON ================= */
+  .back-home {
+    text-align: center;
+    margin: 2rem auto 3rem auto;
+  }
+
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #0f2c3b;
+    border: 1px solid #ffd700;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #ffd700;
+    text-decoration: none;
+    transition: all 0.25s;
+    backdrop-filter: blur(4px);
+  }
+
+  .btn-home:hover {
+    background: #ffd700;
+    color: #07131d;
+    box-shadow: 0 8px 18px rgba(255, 215, 0, 0.4);
+    transform: translateY(-3px);
+  }
+
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #8ba1b5;
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    header {
+      padding: 12px 25px;
+    }
+    .discover-link,
+    .separator,
+    .page-link {
+      font-size: 1.2rem;
+    }
+    .hero {
+      margin-top: 70px;
+    }
+    .container {
+      padding: 2rem 1.2rem;
+    }
+    .card-layout {
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+    .media-side img,
+    .media-side video {
+      height: 280px;
+    }
+    .btn-home {
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+    }
+    .close-modal {
+      font-size: 40px;
+      right: 20px;
+      top: 15px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+    .hero {
+      margin-top: 70px;
+    }
+    .hero p {
+      font-size: 0.9rem;
+    }
+    .title {
+      font-size: 1.4rem;
+    }
+    .btn-map, .btn-home {
+      padding: 0.6rem 1.4rem;
+      font-size: 0.85rem;
+    }
+    .discover-link,
+    .separator,
+    .page-link {
+      font-size: 0.9rem;
+    }
+    .logo-area img {
+      width: 32px;
+      height: 32px;
+    }
+    header {
+      padding: 10px 15px;
+    }
+    .media-side img,
+    .media-side video {
+      height: 220px;
+    }
+    .close-modal {
+      font-size: 35px;
+      right: 15px;
+      top: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="logo-area">
+    <img src="logo3.jpg" alt="Logo">
+    <div class="logo-text">
+      <a href="https://discover-eg.netlify.app" class="discover-link">Discover Egypt</a>
+      <span class="separator">></span>
+      <a href="#" onclick="scrollToTop(); return false;" class="page-link">South Sinai</a>
+    </div>
+  </div>
+  <nav>
+    <a href="#" onclick="scrollToTop(); return false;">Home</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div>
+    <h1>Discover South Sinai</h1>
+    <p>The Land of Turquoise and Majestic Mountains</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ========== SHARM EL SHEIKH ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">🏖️ Sharm El Sheikh</h2>
+        <p class="desc-text">
+          Sharm El Sheikh is a famous tourist city located at the southern tip of the Sinai Peninsula. 
+          It is known for its stunning beaches, luxurious resorts, and vibrant marine activities. 
+          The city offers a perfect blend of relaxation and adventure, with world-class diving spots, 
+          vibrant nightlife, and beautiful coral reefs.
+        </p>
+        <div class="extra-details">
+          🐠 <strong>Highlights:</strong> Naama Bay is the heart of nightlife and entertainment. 
+          The Old Market offers traditional crafts and local culture. Safari trips take you into 
+          the desert mountains. Diving and snorkeling are world-famous here.
+        </div>
+        <a href="https://maps.google.com/?q=Sharm+El+Sheikh+Egypt" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="Sharm.jpg" alt="Sharm El Sheikh" data-src="sharm.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="sharm.mp4" data-type="video">
+          <source src="sharm.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== AL SAHABA MOSQUE ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">🕌 Al Sahaba Mosque</h2>
+        <p class="desc-text">
+          Located in the Old Market area of Sharm El Sheikh, Al Sahaba Mosque is one of the most famous 
+          and beautiful mosques in the city due to its distinctive architectural design and stunning 
+          nighttime lighting. The mosque's design combines Ottoman and Fatimid architectural styles, 
+          with tall minarets and intricately decorated domes.
+        </p>
+        <div class="extra-details">
+          ✨ <strong>Features:</strong> Grand Islamic design blending Ottoman and Fatimid styles, 
+          tall minarets and ornate domes. The mosque is conveniently located near cafes and shops 
+          in the Old Market, making it one of the most popular photography spots in Sharm El Sheikh.
+        </div>
+        <a href="https://maps.google.com/?q=Al+Sahaba+Mosque+Sharm+El+Sheikh" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="alsahaba.jpg" alt="Al Sahaba Mosque" data-src="alsahaba.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="alsahaba.mp4" data-type="video">
+          <source src="alsahaba.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RAS MOHAMMED ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">🏞️ Ras Mohammed National Park</h2>
+        <p class="desc-text">
+          One of the most famous nature reserves in Egypt and the world for diving and coral reef enthusiasts. 
+          Located at the southern tip of Sinai where the Gulf of Suez meets the Gulf of Aqaba, it is the first 
+          protected national park in Egypt. It features stunning coral reefs, rich marine life, the magical 
+          "Magic Lake" with its changing colors, and rare mangrove trees growing in saltwater.
+        </p>
+        <div class="extra-details">
+          🪸 <strong>Did you know?</strong> Ras Mohammed is home to over 200 species of coral and 1,000 species of fish. 
+          The "Magic Lake" changes color based on the time of day and salt concentration. It's a paradise for 
+          divers and nature lovers from around the world.
+        </div>
+        <a href="https://maps.app.goo.gl/LfHspjUCBhTVhdUS8" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="rasmohammed.jpg" alt="Ras Mohammed" data-src="rasmohammed.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="rasmohammed.mp4" data-type="video">
+          <source src="rasmohammed.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DAHAB ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">🏄 Dahab</h2>
+        <p class="desc-text">
+          A calm and beloved city for those who love relaxation and diving. Dahab has a laid-back bohemian 
+          atmosphere that attracts travelers seeking peace and natural beauty. It offers some of the best 
+          windsurfing and kite surfing conditions in the world, along with incredible snorkeling spots.
+        </p>
+        <div class="extra-details">
+          🧘 <strong>Highlights:</strong> The Blue Hole is one of the most famous diving spots in the world. 
+          The Lagoon is perfect for windsurfing and kitesurfing. The Dahab Promenade features beachfront 
+          restaurants and cafes with a relaxed vibe.
+        </div>
+        <a href="https://maps.google.com/?q=Dahab+Egypt" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="dahab.jpg" alt="Dahab" data-src="dahab.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="dahab.mp4" data-type="video">
+          <source src="dahab.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MOUNT MUSA (MOUNT SINAI) ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">⛰️ Mount Musa (Mount Sinai)</h2>
+        <p class="desc-text">
+          A famous historical and religious site, where many people climb it to watch the sunrise. 
+          It is believed that Prophet Moses received the Ten Commandments on this very summit. 
+          The climb typically starts at night, and reaching the top before dawn rewards climbers 
+          with a breathtaking sunrise over the Sinai mountains.
+        </p>
+        <div class="extra-details">
+          🙏 <strong>Did you know?</strong> Mount Sinai is sacred to Christians, Jews, and Muslims alike. 
+          The "Monks' Path" consists of over 3,700 stone steps leading to the summit. The sunrise 
+          from the top is considered one of the most spiritual experiences in Egypt.
+        </div>
+        <a href="https://maps.google.com/?q=Mount+Sinai+Egypt" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="mountmusa.jpg" alt="Mount Musa" data-src="mountmusa.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="mountmusa.mp4" data-type="video">
+          <source src="mountmusa.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SAINT CATHERINE MONASTERY ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">⛪ Saint Catherine Monastery</h2>
+        <p class="desc-text">
+          One of the oldest Christian monasteries in the world, located at the foot of Mount Moses. 
+          Built in the 6th century, it houses priceless treasures including the "Burning Bush" and 
+          a manuscript library ranked second only to the Vatican. It is a UNESCO World Heritage Site 
+          and continues to operate as a working monastery to this day.
+        </p>
+        <div class="extra-details">
+          📜 <strong>Did you know?</strong> The monastery's library contains over 3,000 manuscripts in Greek, 
+          Arabic, Syriac, and other languages. The "Burning Bush" on the grounds is believed to be 
+          the same bush where Moses spoke to God.
+        </div>
+        <a href="https://maps.app.goo.gl/qRTZmTs8b51LEubN7" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="saintcatherine.jpg" alt="Saint Catherine" data-src="saintcatherine.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="saintcatherine.mp4" data-type="video">
+          <source src="saintcatherine.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NUEIBA ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">🏕️ Nueiba</h2>
+        <p class="desc-text">
+          Characterized by tranquility, simple nature, and beach camps. Nueiba offers a peaceful escape 
+          from crowded tourist spots, with stunning views of the Gulf of Aqaba and the surrounding mountains. 
+          It's perfect for those seeking relaxation, meditation, and authentic Bedouin hospitality.
+        </p>
+        <div class="extra-details">
+          🌊 <strong>Did you know?</strong> Nueiba is home to the "Castle of Zaman" – a unique hotel built like 
+          an ancient fortress. The coastal road from Nueiba to Taba is considered one of the most scenic 
+          drives in Egypt, with mountains meeting the turquoise sea.
+        </div>
+        <a href="https://maps.google.com/?q=Nueiba+Egypt" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="nueiba.jpg" alt="Nueiba" data-src="nueiba.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="nueiba.mp4" data-type="video">
+          <source src="nueiba.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TABA ========== -->
+  <div class="landmark-card">
+    <div class="card-layout">
+      <div class="text-side">
+        <h2 class="title">🏨 Taba</h2>
+        <p class="desc-text">
+          A coastal city near the border, with beautiful mountain and sea views. Taba is known for its 
+          luxurious hotels, the famous "Taba Heights" resort complex, and its proximity to the borders 
+          of Israel and Jordan. It offers stunning views of the Red Sea and the surrounding granite mountains.
+        </p>
+        <div class="extra-details">
+          🗻 <strong>Did you know?</strong> Taba is located at the northern tip of the Gulf of Aqaba. 
+          The "Taba Border Crossing" is a major entry point for travelers coming from Israel. 
+          The area is known for its world-class golf courses and spectacular hiking trails.
+        </div>
+        <a href="https://maps.google.com/?q=Taba+Egypt" target="_blank" rel="noopener noreferrer" class="btn-map">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+      <div class="media-side">
+        <img src="taba.jpg" alt="Taba" data-src="taba.jpg" data-type="image" class="clickable-media">
+        <video controls loop playsinline class="clickable-media" data-src="taba.mp4" data-type="video">
+          <source src="taba.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 2rem 0 0.5rem; font-size: 0.85rem; color: #ffd700a0;">
+    ✨ South Sinai · Where the Desert Meets the Sea ✨
+  </div>
+</div>
+
+<!-- ================= BACK TO HOME BUTTON ================= -->
+<div class="back-home">
+  <a href="https://discover-eg.netlify.app" target="_self" class="btn-home">
+    🏠 Back to Homepage
+  </a>
+</div>
+
+<div class="footer">
+  <p>🌟 South Sinai is a land of natural beauty, history, and unforgettable experiences. 🌟<br>
+  It offers breathtaking landscapes, rich culture, and memories that stay forever.</p>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="mediaModal" class="modal" onclick="closeModal()">
+  <span class="close-modal" onclick="closeModal()">&times;</span>
+  <div id="modalContent" class="modal-content"></div>
+</div>
+
+<script>
+  // دالة للتمرير إلى أعلى الصفحة
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  const modal = document.getElementById('mediaModal');
+  const modalContent = document.getElementById('modalContent');
+
+  function openMedia(src, type) {
+    modalContent.innerHTML = '';
+    if (type === 'image') {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Full screen media';
+      img.className = 'modal-content';
+      modalContent.appendChild(img);
+    } else if (type === 'video') {
+      const video = document.createElement('video');
+      video.src = src;
+      video.controls = true;
+      video.autoplay = true;
+      video.className = 'modal-content';
+      video.style.width = '80%';
+      video.style.maxHeight = '90vh';
+      modalContent.appendChild(video);
+    }
+    modal.classList.add('active');
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    const video = modalContent.querySelector('video');
+    if (video) {
+      video.pause();
+    }
+    modalContent.innerHTML = '';
+  }
+
+  document.querySelectorAll('.clickable-media').forEach(element => {
+    const type = element.getAttribute('data-type');
+    const src = element.getAttribute('data-src');
+    if (type === 'image') {
+      element.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openMedia(src, 'image');
+      });
+    } else if (type === 'video') {
+      element.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        openMedia(src, 'video');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
